@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeafCore | Sistemas para pequenos e médios negócios</title>
+  <meta name="description" content="PDV e sistemas de gestão para comércios, restaurantes e mini mercados de todo o Brasil. Peça um orçamento por e-mail.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-verde focus:px-4 focus:py-2 focus:text-preto">Ir para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-mata/30 bg-preto/90 backdrop-blur">
+    <div class="container-lc flex h-18 items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 font-titulo text-xl font-bold"><img src="/logo.svg" alt="" width="40" height="39">LeafCore</a>
+      <nav aria-label="Principal" class="hidden gap-8 text-salvia md:flex">
+        <a class="hover:text-verde" href="#segmentos">Segmentos</a>
+        <a class="hover:text-verde" href="#projetos">Projetos</a>
+        <a class="hover:text-verde" href="#como-funciona">Como funciona</a>
+      </nav>
+      <a href="#orcamento" class="botao-verde !min-h-11 !px-4 text-sm">Pedir orçamento</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="brilho-hero">
+      <div class="container-lc grid grid-cols-1 items-center gap-14 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+        <div>
+          <h1 class="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-[3.5rem]">Um sistema feito para o jeito que o seu negócio funciona</h1>
+          <p class="mt-6 max-w-xl text-lg text-salvia">PDV e sistemas de gestão para comércios, restaurantes e mini mercados de todo o Brasil. Você trata direto com o desenvolvedor.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#orcamento" class="botao-verde">Pedir orçamento</a>
+            <a href="#projetos" class="botao-linha">Ver projetos em andamento</a>
+          </div>
+        </div>
+
+        <figure class="mx-auto w-full min-w-0 max-w-md">
+          <div class="moldura">
+            <span class="canto canto-1" aria-hidden="true"></span><span class="canto canto-2" aria-hidden="true"></span><span class="canto canto-3" aria-hidden="true"></span><span class="canto canto-4" aria-hidden="true"></span>
+            <div class="editor">
+              <div class="flex gap-2 px-4 py-3" aria-hidden="true"><span class="editor-ponto"></span><span class="editor-ponto"></span><span class="editor-ponto"></span></div>
+              <div role="tablist" aria-label="Exemplo por tipo de negócio" class="flex bg-preto/60">
+                <button type="button" role="tab" id="aba-comercio" aria-controls="tela" aria-selected="true" class="aba" data-seg="comercio">comercio.ts</button>
+                <button type="button" role="tab" id="aba-restaurante" aria-controls="tela" aria-selected="false" tabindex="-1" class="aba" data-seg="restaurante">restaurante.ts</button>
+                <button type="button" role="tab" id="aba-mercado" aria-controls="tela" aria-selected="false" tabindex="-1" class="aba" data-seg="mercado">mercado.ts</button>
+              </div>
+              <div id="tela" role="tabpanel" aria-labelledby="aba-comercio" tabindex="0">
+                <pre id="tela-codigo" class="codigo min-h-62 px-3 py-4 sm:min-h-71 sm:px-4" aria-hidden="true"><span><span class="tok-palavra">const</span> venda <span class="tok-pont">= {</span></span><span>  <span class="tok-chave">local</span><span class="tok-pont">: </span><span class="tok-texto">"Balcão"</span><span class="tok-pont">,</span></span><span>  <span class="tok-chave">itens</span><span class="tok-pont">: [</span></span><span>    <span class="tok-pont">{ </span><span class="tok-chave">qtd</span><span class="tok-pont">: </span><span class="tok-num">2</span><span class="tok-pont">, </span><span class="tok-chave">nome</span><span class="tok-pont">: </span><span class="tok-texto">"Camiseta básica"</span><span class="tok-pont"> },</span></span><span>    <span class="tok-pont">{ </span><span class="tok-chave">qtd</span><span class="tok-pont">: </span><span class="tok-num">1</span><span class="tok-pont">, </span><span class="tok-chave">nome</span><span class="tok-pont">: </span><span class="tok-texto">"Boné"</span><span class="tok-pont"> },</span></span><span>  <span class="tok-pont">],</span></span><span><span class="tok-pont">};</span></span><span><span class="tok-coment">// ✓ Estoque atualizado ao finalizar a venda</span></span></pre>
+                <p id="tela-resumo" class="sr-only">Venda no balcão: 2 × Camiseta básica, 1 × Boné. Estoque atualizado ao finalizar a venda.</p>
+                <div class="flex items-end justify-between border-t border-mata/40 px-4 py-4 sm:px-5">
+                  <span class="text-salvia">Total</span>
+                  <span id="tela-total" class="font-titulo text-4xl font-bold tabular-nums text-verde">R$ 109,70</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-center text-sm text-salvia">Tela ilustrativa, com valores de exemplo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="segmentos" class="container-lc py-20 sm:py-28">
+      <h2 data-revelar class="titulo-secao max-w-3xl">Para pequenos e médios negócios</h2>
+      <p data-revelar class="mt-4 max-w-2xl text-lg text-salvia">Cada projeto parte da sua rotina. Estes são exemplos do que um sistema pode incluir.</p>
+      <ul data-revelar="grupo" class="mt-12">
+        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold">Comércios</h3>
+            <p class="mt-2 max-w-sm text-salvia">Lojas de roupas, calçados, presentes, materiais e outros balcões.</p>
+          </div>
+          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
+            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Venda no balcão</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Controle de estoque</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Cadastro de clientes</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Relatórios de vendas</li>
+          </ul>
+        </li>
+        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold">Restaurantes</h3>
+            <p class="mt-2 max-w-sm text-salvia">Restaurantes, lanchonetes, bares e sorveterias.</p>
+          </div>
+          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
+            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Pedidos por mesa ou balcão</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Envio para a cozinha</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Fechamento de conta</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Controle de caixa</li>
+          </ul>
+        </li>
+        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold">Mini mercados</h3>
+            <p class="mt-2 max-w-sm text-salvia">Mercearias, mercadinhos e lojas de bairro.</p>
+          </div>
+          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
+            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Frente de caixa com código de barras</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Estoque e reposição</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Cadastro de produtos e preços</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Fechamento do dia</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projetos" class="faixa-verde py-20 sm:py-28">
+      <div class="container-lc">
+        <h2 data-revelar class="titulo-secao">Projetos em andamento</h2>
+        <div data-revelar="grupo" class="mt-12 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <article class="rounded-3xl border border-mata/60 bg-preto p-7 sm:p-10">
+            <p class="inline-block rounded-full bg-musgo px-3 py-1 text-sm text-verde">Em desenvolvimento</p>
+            <h3 class="mt-5 text-3xl font-semibold">PDV em totem para sorveteria</h3>
+            <p class="mt-4 max-w-xl text-salvia">Frente de caixa em modo quiosque, com uma área de administração na web para a gestão do negócio.</p>
+          </article>
+          <article class="rounded-3xl border border-mata/60 bg-preto p-7 sm:p-10">
+            <p class="inline-block rounded-full bg-musgo px-3 py-1 text-sm text-verde">Em desenvolvimento</p>
+            <h3 class="mt-5 text-3xl font-semibold">Aceno</h3>
+            <p class="mt-4 text-salvia">Pelo QR code da mesa, o cliente do restaurante chama o garçom ou pede a conta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="container-lc py-20 sm:py-28">
+      <h2 data-revelar class="titulo-secao">Como funciona</h2>
+      <p data-revelar class="mt-4 max-w-2xl text-lg text-salvia">A LeafCore é o trabalho de um desenvolvedor independente de Franca (SP), com atendimento para todo o Brasil.</p>
+      <ol data-revelar="grupo" class="mt-12 grid gap-10 lg:grid-cols-4 lg:gap-8">
+        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
+          <span class="font-titulo text-5xl font-bold text-verde">1</span>
+          <h3 class="mt-3 text-xl font-semibold">Você conta o que precisa</h3>
+          <p class="mt-2 text-salvia">Preencha o formulário com o tipo de negócio e o que quer resolver.</p>
+        </li>
+        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
+          <span class="font-titulo text-5xl font-bold text-verde">2</span>
+          <h3 class="mt-3 text-xl font-semibold">Recebe a resposta por e-mail</h3>
+          <p class="mt-2 text-salvia">A conversa e o orçamento seguem pelo e-mail que você informar.</p>
+        </li>
+        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
+          <span class="font-titulo text-5xl font-bold text-verde">3</span>
+          <h3 class="mt-3 text-xl font-semibold">O sistema é desenvolvido</h3>
+          <p class="mt-2 text-salvia">Depois do orçamento aprovado, o projeto é construído para a sua rotina.</p>
+        </li>
+        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
+          <span class="font-titulo text-5xl font-bold text-verde">4</span>
+          <h3 class="mt-3 text-xl font-semibold">Você recebe o sistema</h3>
+          <p class="mt-2 text-salvia">A entrega segue o que foi combinado no orçamento.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="orcamento" class="final-verde py-20 sm:py-28">
+      <div data-revelar="grupo" class="container-lc grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 class="titulo-secao">Peça seu orçamento</h2>
+          <p class="mt-4 max-w-md text-lg text-salvia">Conte como o seu negócio funciona hoje e o que precisa melhorar. A resposta chega no seu e-mail.</p>
+        </div>
+        <form id="form-orcamento" action="/api/orcamento" method="post" class="rounded-3xl border border-mata/60 bg-carvao p-6 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">Seu nome<input class="campo" name="nome" autocomplete="name" required minlength="2" maxlength="80"></label>
+            <label class="block">Seu e-mail<input class="campo" type="email" name="email" autocomplete="email" required maxlength="160"></label>
+            <label class="block">Nome do negócio (opcional)<input class="campo" name="empresa" autocomplete="organization" maxlength="120"></label>
+            <label class="block">Tipo de negócio
+              <select class="campo" name="segmento" required>
+                <option value="">Escolha uma opção</option>
+                <option>Comércio</option><option>Restaurante</option><option>Mini mercado</option><option>Outro</option>
+              </select>
+            </label>
+            <label class="block sm:col-span-2">O que você precisa?<textarea class="campo" name="mensagem" rows="5" required minlength="10" maxlength="3000"></textarea></label>
+          </div>
+          <div class="absolute -left-[9999px]" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
+          <label class="mt-5 flex gap-3 text-sm text-salvia"><input type="checkbox" name="consentimento" value="sim" required class="mt-0.5 size-5 shrink-0 accent-verde">Autorizo o uso dos dados deste formulário para responder ao meu pedido de orçamento.</label>
+          <button type="submit" class="botao-verde mt-6 w-full disabled:cursor-wait disabled:opacity-60">Pedir orçamento</button>
+          <p id="form-aviso" role="status" aria-live="polite" class="mt-4 empty:hidden"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-mata/30">
+    <div class="container-lc flex flex-col gap-5 py-10 text-salvia sm:flex-row sm:items-center sm:justify-between">
+      <a href="/" class="flex items-center gap-3 text-nevoa font-titulo text-xl font-bold"><img src="/logo.svg" alt="" width="40" height="39">LeafCore</a>
+      <p>Sistemas para pequenos e médios negócios em todo o Brasil.</p>
+      <p>© 2026 LeafCore</p>
+    </div>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  // Testes rodam no Node (node --test), que remove os tipos sozinho
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts", "../src/**/*.ts", "../worker-configuration.d.ts"]
+}

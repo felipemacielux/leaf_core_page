@@ -1,0 +1,78 @@
+@import "tailwindcss" source(none);
+@source "../public/*.html";
+@source "../public/app.js";
+
+@font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument"; src: url("/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains"; src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+@theme {
+  --color-preto: #000000;
+  --color-carvao: #0b1a22;
+  --color-verde: #04fa62;
+  --color-mata: #00803a;
+  --color-musgo: #03361a;
+  --color-nevoa: #eef8f1;
+  --color-salvia: #a3bcae;
+  --font-sans: "Instrument", system-ui, sans-serif;
+  --font-titulo: "Bricolage", system-ui, sans-serif;
+  --font-mono: "JetBrains", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-preto text-nevoa font-sans antialiased; }
+  h1, h2, h3 { @apply font-titulo; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+  /* Seções recebem foco ao navegar pelos links internos; não precisam de contorno */
+  [tabindex="-1"]:focus { outline: none; }
+}
+
+@utility botao {
+  @apply inline-flex min-h-12 items-center justify-center rounded-xl px-6 font-semibold transition;
+}
+
+@layer components {
+  .container-lc { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .titulo-secao { @apply text-3xl font-semibold tracking-tight sm:text-5xl; }
+  .botao-verde { @apply botao text-preto; background: linear-gradient(135deg, #04fa62, #00c451); }
+  .botao-verde:hover { filter: brightness(1.12); }
+  .botao-linha { @apply botao border border-mata text-nevoa hover:border-verde hover:bg-musgo/50; }
+  .campo { @apply mt-2 block w-full rounded-lg border border-mata/70 bg-preto px-4 py-3 text-base text-nevoa placeholder:text-salvia/60 focus:border-verde focus:outline-none focus:ring-2 focus:ring-verde/40; }
+
+  .brilho-hero { background: radial-gradient(60% 70% at 78% 45%, rgb(4 250 98 / .22), transparent 70%), linear-gradient(180deg, #000 55%, #02200f 100%); }
+  .faixa-verde { background: linear-gradient(180deg, #02200f 0%, #000 100%); }
+  .final-verde { background: radial-gradient(90% 80% at 50% 100%, rgb(0 128 58 / .55), transparent 75%), #000; }
+
+  /* Assinatura visual: os quatro cantos da logo */
+  .moldura { position: relative; padding: 1.25rem; }
+  .canto { position: absolute; width: 3.25rem; height: 3.25rem; border: 0 solid var(--color-verde); animation: enquadrar .9s cubic-bezier(.2,.8,.2,1) both; }
+  .canto-1 { top: 0; left: 0; border-width: 5px 0 0 5px; border-top-left-radius: 1.5rem; --dx: 40px; --dy: 40px; }
+  .canto-2 { top: 0; right: 0; border-width: 5px 5px 0 0; border-top-right-radius: 1.5rem; --dx: -40px; --dy: 40px; }
+  .canto-3 { bottom: 0; left: 0; border-width: 0 0 5px 5px; border-bottom-left-radius: 1.5rem; --dx: 40px; --dy: -40px; }
+  .canto-4 { bottom: 0; right: 0; border-width: 0 5px 5px 0; border-bottom-right-radius: 1.5rem; --dx: -40px; --dy: -40px; }
+  @keyframes enquadrar { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+  /* Tela ilustrativa em forma de editor de código */
+  .editor { @apply overflow-hidden rounded-2xl border border-mata/40 bg-carvao; }
+  .editor-ponto { @apply size-3 rounded-full bg-mata/50; }
+  .aba { @apply min-h-11 min-w-0 flex-auto border-t-2 border-transparent px-1 font-mono text-[0.72rem] text-salvia transition hover:text-nevoa sm:px-2 sm:text-[0.8rem]; }
+  .aba[aria-selected="true"] { @apply border-verde bg-carvao text-nevoa; }
+
+  .codigo { @apply font-mono text-[0.74rem] leading-6 sm:text-[0.82rem] sm:leading-7; counter-reset: linha; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .codigo > span { position: relative; display: block; padding-left: 2.25rem; counter-increment: linha; }
+  .codigo > span::before { content: counter(linha); position: absolute; left: 0; width: 1.25rem; text-align: right; color: rgb(163 188 174 / .35); }
+  .tok-palavra { color: #00c451; font-weight: 600; }
+  .tok-chave { color: var(--color-nevoa); }
+  .tok-texto { color: var(--color-verde); }
+  .tok-num { color: #b8f5cf; }
+  .tok-pont { color: rgb(163 188 174 / .75); }
+  .tok-coment { color: var(--color-salvia); font-style: italic; }
+
+  /* Blocos que aparecem ao rolar. A classe só é colocada pelo app.js, então sem JS tudo fica visível */
+  .revelar { opacity: 0; transform: translateY(1.5rem); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--atraso, 0ms); }
+  .revelar.visivel { opacity: 1; transform: none; }
+}
+
+/* As animações ignoram de propósito o "reduzir movimento" do sistema (decisão do Felipe).
+   A rolagem suave dos links internos é feita pelo app.js; o scroll-behavior acima fica para quem está sem JS. */
