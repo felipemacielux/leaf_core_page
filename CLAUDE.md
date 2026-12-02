@@ -42,7 +42,7 @@
 - [x] Domínio `leafcore.com.br` (DNS na Cloudflare; e-mail da caixa na Hostinger, não mexer nos registros MX/SPF/DKIM) e domínio verificado no Resend
 - [x] Publicado em `leafcore.com.br` e `www` (domínios no `wrangler.jsonc`); segredos na Cloudflare (`RESEND_API_KEY`, `CONTACT_TO`, `MAIL_FROM` = `LeafCore <orcamento@leafcore.com.br>`, sem acento)
 - [ ] Telas reais dos projetos, quando liberadas
-- [ ] Imagem de compartilhamento (og:image), depois de definir o domínio
+- [x] Imagem de compartilhamento (`public/og-image.png`, gerada de `design/og-image.html`; comando no próprio arquivo)
 - [x] Página de política de privacidade (`public/privacidade.html`)
-- [ ] Confirmar o prazo de guarda dos pedidos citado em `/privacidade` ("pelo tempo necessário")
+- [x] Prazo de guarda em `/privacidade`: sem prazo fixo; os pedidos ficam até a pessoa pedir a exclusão (decisão do Felipe)
 - [ ] Avaliar Cloudflare Turnstile se chegar spam
