@@ -63,13 +63,10 @@ function mostrar(aba) {
   el("tela-total").textContent = real(tela.itens.reduce((s, [q, , p]) => s + q * p, 0));
 }
 
-/** @type {Record<string, number>} */
-const PASSOS = { ArrowRight: 1, ArrowLeft: -1 };
-
 abas.forEach((aba, i) => {
   aba.addEventListener("click", () => mostrar(aba));
   aba.addEventListener("keydown", (e) => {
-    const passo = PASSOS[e.key];
+    const passo = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!passo) return;
     e.preventDefault();
     const proxima = abas[(i + passo + abas.length) % abas.length];
@@ -152,20 +149,21 @@ form.addEventListener("submit", async (e) => {
   /** @param {string} texto @param {boolean} ok */
   const avisar = (texto, ok) => {
     aviso.textContent = texto;
-    aviso.className = `mt-4 rounded-lg px-4 py-3 ${ok ? "bg-musgo text-verde" : "border border-red-400 text-red-200"}`;
+    aviso.dataset.estado = ok ? "ok" : "erro";
   };
   botao.disabled = true;
   botao.textContent = "Enviando…";
   aviso.textContent = "";
-  aviso.className = "mt-4 empty:hidden";
+  delete aviso.dataset.estado;
   try {
     const resposta = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
-    const dados = await resposta.json();
-    if (!resposta.ok) return avisar(dados.erro, false);
+    // Uma página de erro da Cloudflare não vem em JSON; nesse caso usa a mensagem genérica
+    const dados = await resposta.json().catch(() => ({}));
+    if (!resposta.ok) return avisar(dados.erro ?? "O pedido não foi enviado. Tente de novo em alguns minutos.", false);
     form.reset();
     avisar("Pedido enviado. A resposta chega no e-mail que você informou.", true);
   } catch {

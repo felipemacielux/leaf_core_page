@@ -1,6 +1,8 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { type Ambiente } from "../src/worker.ts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import worker, { SEGMENTOS, type Ambiente } from "../src/worker.ts";
 
 const original = globalThis.fetch;
 afterEach(() => { globalThis.fetch = original; });
@@ -9,7 +11,8 @@ afterEach(() => { globalThis.fetch = original; });
 const enviar = (req: Request, ambiente: object = env) => worker.fetch(req, ambiente as Ambiente);
 const env = { RESEND_API_KEY: "chave-de-teste", CONTACT_TO: "destino@example.com", MAIL_FROM: "LeafCore <site@example.com>" };
 const valido = { nome: "Maria", email: "maria@example.com", segmento: "Restaurante", mensagem: "Preciso controlar as mesas.", consentimento: "sim" };
-const post = (corpo: object | string, headers: Record<string, string> = {}) => new Request("https://site.example/api/orcamento", {
+const URL_API = "https://site.example/api/orcamento";
+const post = (corpo: object | string, headers: Record<string, string> = {}) => new Request(URL_API, {
   method: "POST",
   headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
   body: typeof corpo === "string" ? corpo : JSON.stringify(corpo),
@@ -54,7 +57,7 @@ test("recusa JSON inválido e corpo grande", async () => {
 });
 test("recusa outra origem e outros métodos", async () => {
   assert.equal((await enviar(post(valido, { Origin: "https://outro.example" }))).status, 403);
-  assert.equal((await enviar(new Request("https://site.example/api/orcamento"))).status, 405);
+  assert.equal((await enviar(new Request(URL_API))).status, 405);
 });
 test("respeita o limite de envios", async () => {
   const r = await enviar(post(valido), { ...env, LIMITE_ENVIO: { limit: async () => ({ success: false }) } });
@@ -67,7 +70,30 @@ test("avisa quando falta configuração ou o Resend falha", async () => {
 });
 test("sem JavaScript redireciona para a confirmação", async () => {
   simular();
-  const r = await enviar(new Request("https://site.example/api/orcamento", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(valido).toString() }));
+  const r = await enviar(post(new URLSearchParams(valido).toString(), { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" }));
   assert.equal(r.status, 303);
   assert.equal(r.headers.get("Location"), "https://site.example/obrigado");
 });
+
+// O formulário (HTML) e o Worker validam as mesmas regras. Este teste avisa se um lado mudar sem o outro.
+const html = readFileSync(join(import.meta.dirname, "../public/index.html"), "utf8");
+test("as opções do formulário são as aceitas pelo Worker", () => {
+  const select = html.match(/name="segmento"[\s\S]*?<\/select>/)![0];
+  const opcoes = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]);
+  assert.deepEqual(opcoes, SEGMENTOS);
+});
+const limite = (campo: string) => Number(html.match(new RegExp(`name="${campo}"[^>]*maxlength="(\\d+)"`))![1]);
+const comTamanho: [string, (n: number) => string][] = [
+  ["nome", (n) => "a".repeat(n)],
+  ["email", (n) => "a".repeat(n - 12) + "@example.com"],
+  ["empresa", (n) => "a".repeat(n)],
+  ["mensagem", (n) => "a".repeat(n)],
+];
+for (const [campo, gerar] of comTamanho) {
+  test(`o limite de ${campo} do formulário é o do Worker`, async () => {
+    const n = limite(campo);
+    simular();
+    assert.equal((await enviar(post({ ...valido, [campo]: gerar(n) }))).status, 200);
+    assert.equal((await enviar(post({ ...valido, [campo]: gerar(n + 1) }))).status, 400);
+  });
+}

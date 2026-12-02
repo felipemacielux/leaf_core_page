@@ -1,5 +1,5 @@
-const SEGMENTOS = ["Comércio", "Restaurante", "Mini mercado", "Outro"];
-const LIMITE_BYTES = 20_000;
+export const SEGMENTOS = ["Comércio", "Restaurante", "Mini mercado", "Outro"];
+const LIMITE_CARACTERES = 20_000;
 
 // Bindings do wrangler.jsonc (Env, gerado por `wrangler types`) mais os segredos do Resend
 export type Ambiente = Env & {
@@ -10,7 +10,7 @@ export type Ambiente = Env & {
 
 type Dados = Record<string, unknown>;
 
-export interface Pedido {
+interface Pedido {
   nome: string;
   email: string;
   empresa: string;
@@ -58,6 +58,7 @@ export default {
       return responder(503, "O formulário está indisponível no momento. Tente de novo mais tarde.");
     }
 
+    let enviado = false;
     try {
       const envio = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -77,14 +78,12 @@ export default {
           ].join("\n"),
         }),
       });
-      if (!envio.ok) {
-        console.error("Resend respondeu", envio.status, await envio.text());
-        return responder(502, "O pedido não foi enviado. Tente de novo em alguns minutos.");
-      }
+      enviado = envio.ok;
+      if (!enviado) console.error("Resend respondeu", envio.status, await envio.text());
     } catch (e) {
       console.error("Falha ao chamar o Resend", e);
-      return responder(502, "O pedido não foi enviado. Tente de novo em alguns minutos.");
     }
+    if (!enviado) return responder(502, "O pedido não foi enviado. Tente de novo em alguns minutos.");
     return responder(200);
   },
 } satisfies ExportedHandler<Ambiente>;
@@ -92,7 +91,7 @@ export default {
 async function lerCorpo(request: Request): Promise<Dados | null> {
   try {
     const texto = await request.text();
-    if (texto.length > LIMITE_BYTES) return null;
+    if (texto.length > LIMITE_CARACTERES) return null;
     const tipo = request.headers.get("Content-Type") || "";
     if (tipo.includes("application/json")) {
       const json = JSON.parse(texto);
@@ -107,7 +106,7 @@ async function lerCorpo(request: Request): Promise<Dados | null> {
   }
 }
 
-export function validar(dados: Dados): { erro: string } | { pedido: Pedido } {
+function validar(dados: Dados): { erro: string } | { pedido: Pedido } {
   const linha = (v: unknown): string => (typeof v === "string" ? v.replace(/[\r\n\t]+/g, " ").trim() : "");
   const pedido = {
     nome: linha(dados.nome),

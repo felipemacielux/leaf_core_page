@@ -39,6 +39,27 @@
 @layer components {
   .container-lc { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .titulo-secao { @apply text-3xl font-semibold tracking-tight sm:text-5xl; }
+  /* Blocos repetidos da página inicial */
+  .item-verde { @apply flex gap-3; }
+  .item-verde::before { content: ""; @apply mt-2 size-2 shrink-0 rounded-sm bg-verde; }
+  .segmento { @apply grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12; }
+  .segmento-itens { @apply grid content-start gap-x-8 gap-y-3 sm:grid-cols-2; }
+  .passo { @apply border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6; }
+  .passo-numero { @apply font-titulo text-5xl font-bold text-verde; }
+  .cartao { @apply rounded-3xl border border-mata/60 bg-preto p-7 sm:p-10; }
+  .etiqueta { @apply inline-block rounded-full bg-musgo px-3 py-1 text-sm text-verde; }
+
+  /* Páginas curtas de aviso (obrigado, erro, 404) */
+  .pagina-aviso { @apply grid min-h-screen place-items-center px-6 text-center; }
+  .pagina-aviso h1 { @apply mt-8 text-4xl font-bold; }
+  .pagina-aviso p { @apply mt-4 text-lg text-salvia; }
+
+  /* Mensagem do formulário: o app.js só troca data-estado ("ok" ou "erro") */
+  .aviso { @apply mt-4 empty:hidden; }
+  .aviso[data-estado] { @apply rounded-lg px-4 py-3; }
+  .aviso[data-estado="ok"] { @apply bg-musgo text-verde; }
+  .aviso[data-estado="erro"] { @apply border border-red-400 text-red-200; }
+
   .botao-verde { @apply botao text-preto; background: linear-gradient(135deg, #04fa62, #00c451); }
   .botao-verde:hover { filter: brightness(1.12); }
   .botao-linha { @apply botao border border-mata text-nevoa hover:border-verde hover:bg-musgo/50; }

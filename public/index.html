@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -21,7 +22,7 @@
         <a class="hover:text-verde" href="#projetos">Projetos</a>
         <a class="hover:text-verde" href="#como-funciona">Como funciona</a>
       </nav>
-      <a href="#orcamento" class="botao-verde !min-h-11 !px-4 text-sm">Pedir orçamento</a>
+      <a href="#orcamento" class="botao-verde min-h-11 px-4 text-sm">Pedir orçamento</a>
     </div>
   </header>
 
@@ -66,31 +67,31 @@
       <h2 data-revelar class="titulo-secao max-w-3xl">Para pequenos e médios negócios</h2>
       <p data-revelar class="mt-4 max-w-2xl text-lg text-salvia">Cada projeto parte da sua rotina. Estes são exemplos do que um sistema pode incluir.</p>
       <ul data-revelar="grupo" class="mt-12">
-        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+        <li class="segmento">
           <div>
             <h3 class="text-2xl font-semibold">Comércios</h3>
             <p class="mt-2 max-w-sm text-salvia">Lojas de roupas, calçados, presentes, materiais e outros balcões.</p>
           </div>
-          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
-            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Venda no balcão</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Controle de estoque</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Cadastro de clientes</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Relatórios de vendas</li>
+          <ul class="segmento-itens">
+            <li class="item-verde">Venda no balcão</li><li class="item-verde">Controle de estoque</li><li class="item-verde">Cadastro de clientes</li><li class="item-verde">Relatórios de vendas</li>
           </ul>
         </li>
-        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+        <li class="segmento">
           <div>
             <h3 class="text-2xl font-semibold">Restaurantes</h3>
             <p class="mt-2 max-w-sm text-salvia">Restaurantes, lanchonetes, bares e sorveterias.</p>
           </div>
-          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
-            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Pedidos por mesa ou balcão</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Envio para a cozinha</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Fechamento de conta</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Controle de caixa</li>
+          <ul class="segmento-itens">
+            <li class="item-verde">Pedidos por mesa ou balcão</li><li class="item-verde">Envio para a cozinha</li><li class="item-verde">Fechamento de conta</li><li class="item-verde">Controle de caixa</li>
           </ul>
         </li>
-        <li class="grid gap-4 border-t border-mata/50 py-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+        <li class="segmento">
           <div>
             <h3 class="text-2xl font-semibold">Mini mercados</h3>
             <p class="mt-2 max-w-sm text-salvia">Mercearias, mercadinhos e lojas de bairro.</p>
           </div>
-          <ul class="grid content-start gap-x-8 gap-y-3 sm:grid-cols-2">
-            <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Frente de caixa com código de barras</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Estoque e reposição</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Cadastro de produtos e preços</li><li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-sm bg-verde"></span>Fechamento do dia</li>
+          <ul class="segmento-itens">
+            <li class="item-verde">Frente de caixa com código de barras</li><li class="item-verde">Estoque e reposição</li><li class="item-verde">Cadastro de produtos e preços</li><li class="item-verde">Fechamento do dia</li>
           </ul>
         </li>
       </ul>
@@ -100,13 +101,13 @@
       <div class="container-lc">
         <h2 data-revelar class="titulo-secao">Projetos em andamento</h2>
         <div data-revelar="grupo" class="mt-12 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          <article class="rounded-3xl border border-mata/60 bg-preto p-7 sm:p-10">
-            <p class="inline-block rounded-full bg-musgo px-3 py-1 text-sm text-verde">Em desenvolvimento</p>
+          <article class="cartao">
+            <p class="etiqueta">Em desenvolvimento</p>
             <h3 class="mt-5 text-3xl font-semibold">PDV em totem para sorveteria</h3>
             <p class="mt-4 max-w-xl text-salvia">Frente de caixa em modo quiosque, com uma área de administração na web para a gestão do negócio.</p>
           </article>
-          <article class="rounded-3xl border border-mata/60 bg-preto p-7 sm:p-10">
-            <p class="inline-block rounded-full bg-musgo px-3 py-1 text-sm text-verde">Em desenvolvimento</p>
+          <article class="cartao">
+            <p class="etiqueta">Em desenvolvimento</p>
             <h3 class="mt-5 text-3xl font-semibold">Aceno</h3>
             <p class="mt-4 text-salvia">Pelo QR code da mesa, o cliente do restaurante chama o garçom ou pede a conta.</p>
           </article>
@@ -118,23 +119,23 @@
       <h2 data-revelar class="titulo-secao">Como funciona</h2>
       <p data-revelar class="mt-4 max-w-2xl text-lg text-salvia">A LeafCore é o trabalho de um desenvolvedor independente de Franca (SP), com atendimento para todo o Brasil.</p>
       <ol data-revelar="grupo" class="mt-12 grid gap-10 lg:grid-cols-4 lg:gap-8">
-        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
-          <span class="font-titulo text-5xl font-bold text-verde">1</span>
+        <li class="passo">
+          <span class="passo-numero">1</span>
           <h3 class="mt-3 text-xl font-semibold">Você conta o que precisa</h3>
           <p class="mt-2 text-salvia">Preencha o formulário com o tipo de negócio e o que quer resolver.</p>
         </li>
-        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
-          <span class="font-titulo text-5xl font-bold text-verde">2</span>
+        <li class="passo">
+          <span class="passo-numero">2</span>
           <h3 class="mt-3 text-xl font-semibold">Recebe a resposta por e-mail</h3>
           <p class="mt-2 text-salvia">A conversa e o orçamento seguem pelo e-mail que você informar.</p>
         </li>
-        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
-          <span class="font-titulo text-5xl font-bold text-verde">3</span>
+        <li class="passo">
+          <span class="passo-numero">3</span>
           <h3 class="mt-3 text-xl font-semibold">O sistema é desenvolvido</h3>
           <p class="mt-2 text-salvia">Depois do orçamento aprovado, o projeto é construído para a sua rotina.</p>
         </li>
-        <li class="relative border-l-2 border-mata pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-6">
-          <span class="font-titulo text-5xl font-bold text-verde">4</span>
+        <li class="passo">
+          <span class="passo-numero">4</span>
           <h3 class="mt-3 text-xl font-semibold">Você recebe o sistema</h3>
           <p class="mt-2 text-salvia">A entrega segue o que foi combinado no orçamento.</p>
         </li>
@@ -163,7 +164,7 @@
           <div class="absolute -left-[9999px]" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
           <label class="mt-5 flex gap-3 text-sm text-salvia"><input type="checkbox" name="consentimento" value="sim" required class="mt-0.5 size-5 shrink-0 accent-verde"><span>Autorizo o uso dos dados deste formulário para responder ao meu pedido de orçamento, conforme a <a href="/privacidade" class="link-verde">política de privacidade</a>.</span></label>
           <button type="submit" class="botao-verde mt-6 w-full disabled:cursor-wait disabled:opacity-60">Pedir orçamento</button>
-          <p id="form-aviso" role="status" aria-live="polite" class="mt-4 empty:hidden"></p>
+          <p id="form-aviso" role="status" aria-live="polite" class="aviso"></p>
         </form>
       </div>
     </section>
