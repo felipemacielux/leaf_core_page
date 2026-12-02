@@ -161,7 +161,7 @@
             <label class="block sm:col-span-2">O que você precisa?<textarea class="campo" name="mensagem" rows="5" required minlength="10" maxlength="3000"></textarea></label>
           </div>
           <div class="absolute -left-[9999px]" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
-          <label class="mt-5 flex gap-3 text-sm text-salvia"><input type="checkbox" name="consentimento" value="sim" required class="mt-0.5 size-5 shrink-0 accent-verde">Autorizo o uso dos dados deste formulário para responder ao meu pedido de orçamento.</label>
+          <label class="mt-5 flex gap-3 text-sm text-salvia"><input type="checkbox" name="consentimento" value="sim" required class="mt-0.5 size-5 shrink-0 accent-verde"><span>Autorizo o uso dos dados deste formulário para responder ao meu pedido de orçamento, conforme a <a href="/privacidade" class="link-verde">política de privacidade</a>.</span></label>
           <button type="submit" class="botao-verde mt-6 w-full disabled:cursor-wait disabled:opacity-60">Pedir orçamento</button>
           <p id="form-aviso" role="status" aria-live="polite" class="mt-4 empty:hidden"></p>
         </form>
@@ -173,6 +173,7 @@
     <div class="container-lc flex flex-col gap-5 py-10 text-salvia sm:flex-row sm:items-center sm:justify-between">
       <a href="/" class="flex items-center gap-3 text-nevoa font-titulo text-xl font-bold"><img src="/logo.svg" alt="" width="40" height="39">LeafCore</a>
       <p>Sistemas para pequenos e médios negócios em todo o Brasil.</p>
+      <a href="/privacidade" class="hover:text-verde">Política de privacidade</a>
       <p>© 2026 LeafCore</p>
     </div>
   </footer>

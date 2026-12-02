@@ -39,8 +39,10 @@
 ## Pendências
 - [ ] Confirmar textos dos "Projetos em andamento" e se podem ser públicos
 - [ ] Confirmar os textos de "Como funciona" e a lista de recursos por segmento
-- [ ] Domínio, verificação no Resend e segredos
+- [x] Domínio `leafcore.com.br` (DNS na Cloudflare; e-mail da caixa na Hostinger, não mexer nos registros MX/SPF/DKIM) e domínio verificado no Resend
+- [ ] Publicar: segredos na Cloudflare (`RESEND_API_KEY`, `CONTACT_TO`, `MAIL_FROM` = `LeafCore <orcamento@leafcore.com.br>`, sem acento) e ligar o domínio ao Worker
 - [ ] Telas reais dos projetos, quando liberadas
 - [ ] Imagem de compartilhamento (og:image), depois de definir o domínio
-- [ ] Página de política de privacidade
+- [x] Página de política de privacidade (`public/privacidade.html`)
+- [ ] Confirmar o prazo de guarda dos pedidos citado em `/privacidade` ("pelo tempo necessário")
 - [ ] Avaliar Cloudflare Turnstile se chegar spam

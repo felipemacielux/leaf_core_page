@@ -32,12 +32,25 @@
   @apply inline-flex min-h-12 items-center justify-center rounded-xl px-6 font-semibold transition;
 }
 
+@utility link-verde {
+  @apply text-verde underline underline-offset-4 hover:text-nevoa;
+}
+
 @layer components {
   .container-lc { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .titulo-secao { @apply text-3xl font-semibold tracking-tight sm:text-5xl; }
   .botao-verde { @apply botao text-preto; background: linear-gradient(135deg, #04fa62, #00c451); }
   .botao-verde:hover { filter: brightness(1.12); }
   .botao-linha { @apply botao border border-mata text-nevoa hover:border-verde hover:bg-musgo/50; }
+  /* Páginas de texto longo, como a política de privacidade */
+  .texto-legal { @apply text-salvia leading-relaxed; }
+  .texto-legal > * + * { @apply mt-5; }
+  .texto-legal h1 { @apply text-nevoa; }
+  .texto-legal h2 { @apply mt-12 text-2xl font-semibold text-nevoa; }
+  .texto-legal ul { @apply list-disc space-y-1 pl-6 marker:text-mata; }
+  .texto-legal strong { @apply font-semibold text-nevoa; }
+  .texto-legal a { @apply link-verde; }
+
   .campo { @apply mt-2 block w-full rounded-lg border border-mata/70 bg-preto px-4 py-3 text-base text-nevoa placeholder:text-salvia/60 focus:border-verde focus:outline-none focus:ring-2 focus:ring-verde/40; }
 
   .brilho-hero { background: radial-gradient(60% 70% at 78% 45%, rgb(4 250 98 / .22), transparent 70%), linear-gradient(180deg, #000 55%, #02200f 100%); }
